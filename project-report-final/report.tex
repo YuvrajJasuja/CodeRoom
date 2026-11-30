@@ -866,7 +866,7 @@ Documentation and repository activities include:
 
 \section{Testing Methodology}
 
-Testing was performed to verify the correctness of the CodeRoom prototype. The testing process focused on frontend functionality, backend communication, room management, and real-time code synchronization.
+This chapter defines the verification approach for the CodeRoom prototype. A test case is not considered passed until its execution result is recorded with the environment and date. The repository's manual test register contains the detailed steps and a result field for each case. At the time this report was prepared, no complete execution record was available; therefore, results are marked as not recorded rather than assumed.
 
 \subsection{Unit Testing}
 
@@ -886,7 +886,7 @@ The following components were considered:
 
 Integration testing verifies communication between the frontend and backend.
 
-The following interactions were tested:
+The following interactions are included in the integration test plan:
 
 \begin{itemize}
     \item React frontend with Express backend.
@@ -900,7 +900,7 @@ The following interactions were tested:
 
 \subsection{System Testing}
 
-System testing verifies the complete application workflow.
+System testing verifies the complete application workflow and is planned for the following scenarios:
 
 The following scenarios were considered:
 
@@ -915,29 +915,28 @@ The following scenarios were considered:
     \item Requesting and applying an AI code suggestion.
 \end{itemize}
 
-\section{Testing Results}
+\section{Test Case Status}
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabular}{p{5.5cm}p{3cm}p{3cm}}
+\begin{tabular}{p{7cm}p{4cm}}
 \toprule
-\textbf{Test Case} & \textbf{Expected Result} & \textbf{Status}\\
+\textbf{Test area} & \textbf{Status}\\
 \midrule
-Create Room & Unique room is generated & Passed\\
-Join Room & User enters selected room & Passed\\
-Room ID Validation & Invalid input is handled & Passed\\
-Socket Connection & Client connects to server & Passed\\
-Code Synchronization & Code updates are shared & Passed\\
-Client List Update & Active users are displayed & Passed\\
-User Disconnection & Client list is updated & Passed\\
-Room ID Copy & Room ID can be copied & Passed\\
-Responsive UI & Layout adapts to screen size & Passed\\
+Room creation, joining, and input validation & Not recorded\\
+Room membership, code synchronization, and late join & Not recorded\\
+Language selection and room state synchronization & Not recorded\\
+Run requests, language runtimes, and output handling & Not recorded\\
+Chatbot, AI suggestion, and apply workflow & Not recorded\\
+Mobile collaborator layout and download/copy actions & Not recorded\\
 \bottomrule
 \end{tabular}
-\caption{CodeRoom Testing Results}
+\caption{Verification status based on the available test record}
 \label{tab:testing}
 \end{table}
+
+The complete manual test register is maintained at \url{https://github.com/YuvrajJasuja/CodeRoom/blob/main/docs/testing.md}. Testers should enter actual results there before changing any status to passed.
 
 \section{Testing Framework}
 
@@ -992,157 +991,20 @@ The current prototype has the following limitations:
 % =========================================================
 % CHAPTER 7
 % =========================================================
-\chapter{Weekly Progress Journal}
+\chapter{Engineering Journals}
 
-\section{Weekly Progress Journal -- Yuvraj Jasuja}
+The detailed Markdown engineering journals are maintained in the repository and are published as part of the project documentation site. They record the work by team member and week, followed by a separately identified later-feature log where the original calendar dates were not preserved.
 
-\subsection*{Week 1: August 3 -- August 9}
-
-\textbf{Project Inception and Architecture}
+\section{Journal Coverage}
 
 \begin{itemize}
-    \item Formed the team for the UCS503 Software Engineering project.
-    \item Brainstormed and finalized CodeRoom as the project topic.
-    \item Researched the MERN stack and real-time communication technologies.
-    \item Planned the synchronization logic and UI architecture.
+    \item \textbf{Weeks 1--2:} Project inception, user flow, frontend and backend setup, and repository organization.
+    \item \textbf{Weeks 3--4:} Socket event design, room creation and joining, page routing, and validation.
+    \item \textbf{Weeks 5--6:} Code editor integration, room membership and synchronization, UI refinement, and documentation.
+    \item \textbf{Later feature log:} Language modes and room language state, current-state delivery to late joiners, run/output workflow and CORS work, chatbot and AI help, mobile collaborator display, and download actions.
 \end{itemize}
 
-\subsection*{Week 2: August 10 -- August 16}
-
-\textbf{Git Setup and Project Environment}
-
-\begin{itemize}
-    \item Initialized the GitHub repository.
-    \item Established frontend and backend development environments.
-    \item Configured the Express.js server foundation.
-    \item Set up HTTP and Socket.IO server communication.
-    \item Verified backend connectivity.
-\end{itemize}
-
-\subsection*{Week 3: August 17 -- August 23}
-
-\textbf{Protocol Design and Pitch Presentation}
-
-\begin{itemize}
-    \item Defined real-time events such as \texttt{JOIN},
-    \texttt{JOINED}, \texttt{CODE\_CHANGE}, and
-    \texttt{SYNC\_CODE}.
-    \item Contributed to the project pitch presentation.
-    \item Planned the real-time code synchronization MVP.
-    \item Configured the MkDocs documentation environment.
-    \item Set up the GitHub Actions documentation pipeline.
-\end{itemize}
-
-\subsection*{Week 4: August 24 -- August 30}
-
-\textbf{Room Management and Frontend Integration}
-
-\begin{itemize}
-    \item Built the initial frontend architecture.
-    \item Implemented room creation using UUID.
-    \item Implemented invitation code joining.
-    \item Added toast notifications.
-    \item Developed room routing using \texttt{/editor/:roomId}.
-    \item Managed repository operations and .gitignore configuration.
-\end{itemize}
-
-\subsection*{Week 5: August 31 -- September 6}
-
-\textbf{Real-Time Socket Engine and CodeMirror}
-
-\begin{itemize}
-    \item Developed the real-time code synchronization engine.
-    \item Integrated Socket.IO events for code changes.
-    \item Integrated CodeMirror with JavaScript language mode.
-    \item Implemented client connection and disconnection broadcasts.
-    \item Added room ID copying functionality.
-    \item Resolved repository merge conflicts.
-\end{itemize}
-
-\subsection*{Week 6: September 7 -- September 13}
-
-\textbf{Final Polish and Repository Standardization}
-
-\begin{itemize}
-    \item Restructured the project directory.
-    \item Refined frontend and editor UI components.
-    \item Removed outdated branding and logo references.
-    \item Performed multi-client browser verification.
-    \item Created the project Makefile and pyproject.toml.
-    \item Updated README and MkDocs documentation.
-\end{itemize}
-
-\section{Weekly Progress Journal -- Harwinder Singh}
-
-\subsection*{Week 1: August 3 -- August 9}
-
-\textbf{Project Inception and UI Wireframing}
-
-\begin{itemize}
-    \item Participated in project ideation and requirements gathering.
-    \item Researched frontend libraries for the collaborative editor.
-    \item Studied CodeMirror, react-hot-toast, react-avatar,
-    and react-router-dom.
-    \item Planned the frontend user experience.
-\end{itemize}
-
-\subsection*{Week 2: August 10 -- August 16}
-
-\textbf{React Infrastructure and Styling}
-
-\begin{itemize}
-    \item Set up the React application under the frontend directory.
-    \item Configured required frontend dependencies.
-    \item Designed global CSS theme tokens.
-    \item Implemented font hierarchy and responsive containers.
-    \item Updated the HTML baseline template.
-\end{itemize}
-
-\subsection*{Week 3: August 17 -- August 23}
-
-\textbf{Component Architecture and Layout}
-
-\begin{itemize}
-    \item Created the modular frontend component hierarchy.
-    \item Implemented the Client.js component.
-    \item Designed the sidebar for connected users.
-    \item Added status indicators and action controls.
-    \item Contributed to project presentation and documentation.
-\end{itemize}
-
-\subsection*{Week 4: August 24 -- August 30}
-
-\textbf{Form Validation and UI Interactions}
-
-\begin{itemize}
-    \item Implemented form controls on Home.js.
-    \item Added input validation notifications.
-    \item Implemented Enter key navigation for room joining.
-    \item Tested responsive behavior across screen sizes.
-\end{itemize}
-
-\subsection*{Week 5: August 31 -- September 6}
-
-\textbf{CodeMirror and Client List Integration}
-
-\begin{itemize}
-    \item Developed the Editor.js component.
-    \item Integrated CodeMirror initialization and event handling.
-    \item Connected real-time client list updates.
-    \item Added room ID copying and leave-session controls.
-\end{itemize}
-
-\subsection*{Week 6: September 7 -- September 13}
-
-\textbf{UI Polish and Quality Assurance}
-
-\begin{itemize}
-    \item Removed legacy logo assets.
-    \item Updated the home and editor page styling.
-    \item Performed multi-client browser testing.
-    \item Verified avatar updates and code synchronization.
-    \item Organized project assets and documentation.
-\end{itemize}
+The individual logs are available at \url{https://github.com/YuvrajJasuja/CodeRoom/tree/main/journals}. The public documentation pages provide readable versions for Yuvraj Jasuja and Harwinder Singh. Later feature work is not assigned guessed calendar dates.
 
 % =========================================================
 % CHAPTER 8

@@ -1,46 +1,74 @@
-# Weekly Progress Journal — Yuvraj Jasuja
+# Weekly Progress Journal — Yuvraj Jasuja (Roll No: 1024030069)
 
 **Project Name:** CodeRoom — Real-Time Collaborative Code Editor  
-**Role:** Team Lead, Full-Stack Architect & Git Coordinator  
+**Role:** Team Lead, Full-Stack Architect, and Git Coordinator
 
----
+## Week 1 (Aug 3–Aug 9): Project Inception and Architecture
 
-### Week 1 (Aug 3 - Aug 9): Project Inception & Architecture
-* Formed the team for the UCS503 Software Engineering project.
-* Brainstormed and finalized the CodeRoom Real-Time Collaborative Code Editor to solve remote peer coding and interactive debugging challenges.
-* Researched the real-time MERN stack (Node.js, Express, Socket.IO, React, CodeMirror) to plan core synchronization logic, WebSockets, and UI architecture.
+* Formed the UCS503P project team and discussed the everyday problem of collaborating on code while keeping multiple copies synchronized.
+* Finalized CodeRoom as a browser-based collaborative editor and outlined the initial room-based workflow.
+* Evaluated the project stack: React for the interface, CodeMirror for editing, Node.js and Express for the backend, and Socket.IO for live communication.
+* Planned the initial user, room, editor, and server responsibilities and the basic join, edit, and disconnect flow.
 
----
+## Week 2 (Aug 10–Aug 16): Repository and Backend Setup
 
-### Week 2 (Aug 10 - Aug 16): Git Setup & Project Environment Configuration
-* Initialized the GitHub repository (`CodeRoom`) and established local development environments for frontend and backend modules.
-* Configured the Express.js server foundation and established WebSockets & HTTP server setup using `socket.io`.
-* Verified backend connectivity and drafted the initial server routing structure.
+* Set up the `CodeRoom` GitHub repository and organized the frontend and backend under `code/`.
+* Created the Node.js/Express server entry point and initialized the HTTP server used by Socket.IO.
+* Added matching frontend and backend action constants so both ends could refer to the same room event names.
+* Established local development scripts and kept generated dependency directories out of the source repository.
 
----
+## Week 3 (Aug 17–Aug 23): Socket Event Design and Documentation Setup
 
-### Week 3 (Aug 17 - Aug 23): Protocol Design & Pitch Presentation
-* Defined real-time event protocols (`JOIN`, `JOINED`, `CODE_CHANGE`, `SYNC_CODE`, `DISCONNECTED`) and action constants to manage room states and socket connections.
-* Contributed to the project pitch presentation outlining our real-time code synchronization MVP and system workflow.
-* Configured the MkDocs environment and set up the GitHub Actions pipeline to compile the documentation site.
+* Defined the initial room event vocabulary, including join, joined, code change, code synchronization, and disconnect notifications.
+* Implemented the first server-side participant mapping and room membership flow using Socket.IO rooms.
+* Planned how the server would distribute updates to participants in the same room while keeping separate rooms isolated.
+* Set up the MkDocs documentation structure and the GitHub Actions workflow used to build and deploy the project documentation.
 
----
+## Week 4 (Aug 24–Aug 30): Room Creation and Frontend Integration
 
-### Week 4 (Aug 24 - Aug 30): Room Management Engine & Frontend Integration
-* Built the initial frontend architecture, implementing `Home.js` with room creation (`uuidV4`), invitation code joining, and toast notifications.
-* Engineered the room management logic to generate unique Room IDs and handle dynamic routing (`/editor/:roomId`).
-* Managed remote repository operations, including strict `.gitignore` configurations for `node_modules` and LaTeX build files.
+* Connected the room-creation/joining interface to the dynamic editor route using the room ID.
+* Added frontend checks for missing room information and connected the route state to the username entered by the participant.
+* Integrated the Home and EditorPage flow with the Socket.IO client initialization.
+* Reviewed repository hygiene, including ignore rules for generated files and dependency folders.
 
----
+## Week 5 (Aug 31–Sep 6): Real-Time Editing and Presence
 
-### Week 5 (Aug 31 - Sep 6): Real-Time Socket Engine & CodeMirror Integration
-* Developed the core real-time code synchronization engine using `Socket.IO` (`CODE_CHANGE`, `SYNC_CODE`) and integrated `CodeMirror` editor with `javascript` language mode.
-* Implemented live client list management, user connection/disconnection broadcasts, and clipboard Room ID copying.
-* Diagnosed and fixed repository merge conflicts, preserving commit histories during directory migration.
+* Implemented server handling for joining a room and returned the current participant list to room members.
+* Added code-change broadcasting to the room and the sync-code event used to send editor state to a joining participant.
+* Implemented disconnect notifications so the remaining clients can remove departed participants from their lists.
+* Coordinated event payloads with the frontend editor and client-list components and resolved repository integration issues.
 
----
+## Week 6 (Sep 7–Sep 13): Documentation, Integration, and Initial Review
 
-### Week 6 (Sep 7 - Sep 13): Final Polish, UI Refinement & Repository Standardization
-* Restructured project directory to match standard lab layout (`assets/`, `code/`, `docs/`, `journals/`, `project-proposal/`, `project-report-final/`, `project-report-prototype-stage/`).
-* Refined UI components, removed outdated branding/logo references, and performed end-to-end multi-client browser verification.
-* Created project `Makefile`, `pyproject.toml`, and comprehensive documentation in `README.md` and `docs/index.md`.
+* Organized the project materials into the code, docs, journals, proposal, prototype report, and final report areas.
+* Maintained the project README and MkDocs pages, including architecture, synchronization, timeline, diagrams, and journals.
+* Reviewed the GitHub Actions Pages workflow permissions and the build/deploy sequence.
+* Coordinated multi-client review of the base room workflow and recorded follow-up areas such as stronger simultaneous-edit handling and persistence.
+
+## Later Feature Work (dates not recorded in the original journal)
+
+The team later reported additional synchronization and execution work. Exact calendar dates were not present in the original journal, so this section records the work without assigning guessed dates.
+
+### Room language and late-join state
+
+* Extended the shared event model to include selected language as well as editor text.
+* Updated the room synchronization flow so a late joiner can receive the current code and language state.
+* Kept frontend and backend action constants aligned while adding the new room events and payload fields.
+
+### Run service integration
+
+* Added backend support for browser-triggered code execution requests for JavaScript, Python, Java, and C++.
+* Investigated the browser-to-backend connection path and CORS preflight behavior that prevented run requests from completing.
+* Coordinated the server response shape with the output panel so execution output and errors could be presented to the user.
+
+### Project delivery
+
+* Helped integrate the expanded editor workflow with the language selector, collaborator interface, chatbot, and AI-help entry points.
+* Maintained the proposal, final report, diagrams, test register, journals, and GitHub Pages documentation as the feature scope expanded.
+* Kept test outcomes separate from the test plan so unexecuted cases are not presented as passed.
+
+## Reflection and Follow-up
+
+* Room-scoped state and event names must remain consistent across `code/frontend/src/Actions.js` and `code/backend/Actions.js`.
+* The documented run, language synchronization, and AI/chat flows should be checked against the exact source revision submitted to GitHub.
+* The test register should be completed with real execution results and environment details before final evaluation.

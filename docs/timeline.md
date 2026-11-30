@@ -6,7 +6,10 @@
 - **Team Members:** Yuvraj Jasuja & Harwinder Singh
 - **Project Start Date:** August 3, 2026 (`2026-08-03`)
 - **Completion Date:** September 13, 2026 (`2026-09-13`)
-- **Current Status:** 100% Completed
+- **Schedule shown below:** Initial prototype phases (Aug 3–Sep 13, 2026)
+- **Verification status:** Follow-up test cases are documented; execution results have not yet been recorded.
+
+The dated Gantt chart below describes the initial prototype schedule. Later feature additions were reported by the team, but their calendar dates were not recorded in the original timeline; they are listed separately rather than assigned invented dates.
 
 ---
 
@@ -109,3 +112,18 @@ gantt
 | Create README, docs and project structure | Yuvraj Jasuja | 100% | 09/07/2026 | 09/13/2026 | Completed |
 | UI polish, asset cleanup and responsive testing | Harwinder Singh | 100% | 09/07/2026 | 09/13/2026 | Completed |
 | Multi-client browser verification and QA | Harwinder Singh | 100% | 09/07/2026 | 09/13/2026 | Completed |
+
+---
+
+## Later Feature Additions
+
+The project was subsequently expanded with the following features. They are part of the current project description, but this source timeline does not record when each was completed:
+
+- Refreshed welcome screen and editor workspace.
+- JavaScript, Python, Java, and C++ editor modes, language selection, and starter snippets.
+- Synchronization of selected language and current room state for late joiners.
+- Run control and output panel, with backend connection and CORS preflight handling.
+- Chatbot and AI-assisted suggestions that can be applied to the editor.
+- Mobile-friendly collaborator presence, room ID copying, and code download.
+
+See the [detailed team journals](journals.md) and [test case register](testing.md) for the feature log and verification plan.

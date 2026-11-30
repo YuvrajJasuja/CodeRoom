@@ -30,7 +30,10 @@ nav:
   - Test Cases: testing.md
   - Prototype Report: prototype.md
   - Proposal: proposal.md
-  - Journals: journals.md
+  - Journals:
+    - Overview: journals.md
+    - Yuvraj Jasuja: journals/yuvraj.md
+    - Harwinder Singh: journals/harwinder.md
 
 plugins:
   - search
