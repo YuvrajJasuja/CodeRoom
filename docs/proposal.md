@@ -46,6 +46,6 @@ The React frontend provides the welcome screen, collaborative editor, language s
 
 ## Scope and future work
 
-The current project includes room collaboration, language selection, code execution with an output panel, responsive collaborator presence, a chatbot, and AI suggestions. Possible next steps include authentication, persistent project storage, multi-file workspaces, stronger concurrent-edit conflict handling, and expanded deployment and security controls.
+The team-reported extended scope includes room collaboration, language selection, code execution with an output panel, responsive collaborator presence, a chatbot, and AI suggestions. These extended features are described as requirements/project history; they are not present in the source snapshot reviewed for this delivery. Possible next steps include authentication, persistent project storage, multi-file workspaces, stronger concurrent-edit conflict handling, and expanded deployment and security controls.
 
-See the [formal proposal source and PDF](https://github.com/YuvrajJasuja/CodeRoom/tree/main/project-proposal) and the [main README](https://github.com/YuvrajJasuja/CodeRoom/blob/main/README.md) for setup instructions.
+See the [formal proposal source](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/Main.tex), [proposal PDF](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/proposal_pdf.pdf), and [proposal presentation](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/realtime_code_editor_presentation_v2.pptx). Use the [main README](https://github.com/YuvrajJasuja/CodeRoom/blob/main/README.md) for setup instructions.

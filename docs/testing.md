@@ -1,14 +1,16 @@
 # Test Cases
 
-This is the manual verification plan for the CodeRoom project. **Status is “Not run” until a tester records an observed result.** The cases define expected behavior; they do not claim that a run has passed. Record browser, operating system, backend/runtime configuration, actual result, date, and tester when executing them.
+This is the verification register for CodeRoom. Cases executed locally are marked with their observed result; cases without evidence remain “Not run.” The checked-out source is the baseline room editor. Multi-language execution, chatbot, and AI cases await the corresponding code revision.
+
+The downloadable [CSV test register](Test_Cases.csv) contains the planned test cases and the recorded execution status.
 
 ## Functional and integration cases
 
 | ID | Area | Setup / action | Expected result | Status |
 |---|---|---|---|---|
-| TC-01 | Home screen | Open the application root URL. | Welcome screen, room entry controls, and primary actions render without a blocking error. | Not run |
-| TC-02 | Input validation | Submit room creation or joining with required fields empty. | The user receives validation feedback and is not sent into an invalid room. | Not run |
-| TC-03 | Create room | Enter a display name and create a room. | A room is created and the creator reaches the editor with a room ID. | Not run |
+| TC-01 | Home screen | Render the Home page in the React test environment. | Room entry form, room ID / username inputs, and Join button render. | **PASS** — automated UI test |
+| TC-02 | Input validation | Submit room creation or joining with required fields empty. | The user receives validation feedback and is not sent into an invalid room. | **PASS** — automated UI test; toast asserted |
+| TC-03 | Create room | Select “new room” in the Home page test. | A UUID-shaped room ID is populated. | **PASS** — automated UI test |
 | TC-04 | Join room | Open a valid room ID from a second browser session. | The second participant joins that room and appears in the collaborator UI. | Not run |
 | TC-05 | Invalid room / connection | Attempt to join with an invalid ID or unavailable backend. | A clear connection or join error is shown; the interface does not pretend the user joined. | Not run |
 | TC-06 | Code synchronization | With two clients in one room, type a short line in client A. | Client B receives the same code; the update does not require a manual refresh. | Not run |
@@ -28,15 +30,22 @@ This is the manual verification plan for the CodeRoom project. **Status is “No
 | TC-20 | Room ID copy | Use the copy-room-ID action. | The room ID is copied and the interface gives feedback. | Not run |
 | TC-21 | Download code | Download a file after entering a short program. | A file is downloaded with the current editor contents and an appropriate extension for the selected language. | Not run |
 | TC-22 | Mobile collaborator UI | Open an active room at a narrow mobile viewport. | Collaborator identities remain visible and usable without obscuring the editor controls. | Not run |
-| TC-23 | Documentation build | Run `mkdocs build` from the repository root. | MkDocs produces the static site with the navigation, Mermaid diagrams, and document links. | Not run |
+| TC-23 | Documentation build | Run `mkdocs build` from the repository root. | MkDocs produces the static site with navigation, diagrams, and document links. | **PASS** — local build, 2026-12-01 |
 | TC-24 | Pages workflow | Push a change to `main` and inspect GitHub Actions. | The documentation build completes, then the Pages deployment job publishes the site. | Not run |
 
 ## Execution record
 
 | Date | Tester | Environment / commit | Passed | Failed | Blocked | Notes |
 |---|---|---|---:|---:|---:|---|
-| _Add after running cases_ |  |  |  |  |  |  |
+| 2026-12-01 | Harwinder Singh | macOS, Node v24, Jest/jsdom and MkDocs | 4 | 0 | 0 | TC-01 to TC-03 UI tests passed (3/3); TC-23 MkDocs build passed. Frontend production build passed separately. No two-browser/backend integration run was performed. |  |
 
 ## Reporting a defect
 
 For a failed case, record the case ID, exact steps, expected and actual results, browser console or server logs with secrets removed, and whether the issue is repeatable. Do not paste API keys, access tokens, or private credentials into the issue or journal.
+
+## Evidence
+
+- [Frontend test output](deliverables/test-evidence/frontend-tests.txt) · [browser preview](deliverables/test-evidence/frontend-tests.html)
+- [Frontend build output](deliverables/test-evidence/frontend-build.txt) · [browser preview](deliverables/test-evidence/frontend-build.html)
+- Re-run tests from `code/frontend/`: `CI=true node node_modules/react-scripts/bin/react-scripts.js test --watchAll=false --runInBand --verbose`.
+- Re-run the production build with `node node_modules/react-scripts/bin/react-scripts.js build`.

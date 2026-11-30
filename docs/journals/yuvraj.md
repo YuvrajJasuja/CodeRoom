@@ -72,3 +72,12 @@ The team later reported additional synchronization and execution work. Exact cal
 * Room-scoped state and event names must remain consistent across `code/frontend/src/Actions.js` and `code/backend/Actions.js`.
 * The documented run, language synchronization, and AI/chat flows should be checked against the exact source revision submitted to GitHub.
 * The test register should be completed with real execution results and environment details before final evaluation.
+
+## 2026-12-01: Documentation structure and verification
+
+* Reviewed the current source tree and adjusted the architecture documentation so it describes the checked-out React, Express, and Socket.IO implementation.
+* Added a standalone deployment diagram in the dedicated `docs/diagrams/` folder and linked it from the documentation.
+* Kept the original dated schedule and left dates for later features unspecified.
+* Added a CSV test-case register and organized proposal, presentation, reports, and journal links for the MkDocs Pages site.
+* Ran the automated frontend UI checks (3/3 passed), the frontend production build, and a strict MkDocs build.
+* Logged the boundary of today’s evidence: UI smoke tests and builds passed; multi-client synchronization and backend execution were not exercised.

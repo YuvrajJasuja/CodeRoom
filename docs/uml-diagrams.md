@@ -1,6 +1,6 @@
 # UML and Design Diagrams
 
-These diagrams describe the current CodeRoom prototype and its main user flows. They are rendered from Mermaid source in this page. The repository also contains the original image diagrams linked from the [architecture page](architecture.md).
+These diagrams document the CodeRoom project flows. The standalone deployment diagram is included from the dedicated diagram folder. The current source checkout is the baseline JavaScript editor; the run, language-selection, chatbot, and AI diagrams are team-reported scope, not verified in this checkout.
 
 ## 1. Use case diagram
 
@@ -189,6 +189,10 @@ flowchart TB
 ```
 
 The exact hosts, runtime provider, and AI provider depend on deployment configuration; this is a logical deployment view rather than a record of a specific production host.
+
+### Standalone deployment diagram
+
+![Deployment diagram](diagrams/deployment.svg)
 
 ## 9. Logical data model
 

@@ -1,8 +1,13 @@
-# 💻 CodeRoom Documentation
+# UCS503: Software Engineering Project
 
-![TIET logo](assets/tiet-logo.svg){ width="72" }
+<div class="course-brand">
+  <img src="assets/tiet-logo.svg" alt="Thapar Institute of Engineering and Technology logo" width="110">
+  <div><strong>Thapar Institute of Engineering &amp; Technology</strong><br>Patiala · Academic Year 2026–27</div>
+</div>
 
-CodeRoom is a real-time collaborative coding workspace for students and development teams. Users create or join a room, edit the same program, and see code and language changes synchronized among participants.
+# CodeRoom: Real-Time Collaborative Code Editor
+
+CodeRoom is a collaborative programming workspace developed for **UCS503: Software Engineering**. Users create or join a room, edit the same program, and see code changes synchronized among participants.
 
 ## Project at a glance
 
@@ -11,31 +16,29 @@ CodeRoom is a real-time collaborative coding workspace for students and developm
 - **Team:** Yuvraj Jasuja and Harwinder Singh
 - **Frontend:** React and CodeMirror
 - **Backend:** Node.js, Express, and Socket.IO
-- **Languages:** JavaScript, Python, Java, and C++
+- **Editor mode:** JavaScript in the source currently present in this repository. The team-reported language and run features are documented in the journal but are not part of this checkout.
 
 ## Features
 
 - Create a room or join with a room ID.
-- Collaborate on code and synchronize the selected language with room members.
-- Send the latest code and language state to people who join an active room.
-- See collaborators in the workspace on desktop and mobile layouts.
-- Run supported-language code and view results in the output panel.
-- Use the integrated chatbot and request AI coding suggestions that can be applied in the editor.
-- Copy room IDs and download the current code.
+- Collaborate on code with room members through Socket.IO.
+- See participants who join an active room.
+- Copy the room ID and leave the workspace.
 
 ## Documentation
 
 - [System architecture and data flow](architecture.md)
-- [UML and design diagrams (9 diagrams)](uml-diagrams.md)
+- [Deployment diagram](diagrams/deployment.svg)
 - [Test case register](testing.md)
 - [Prototype-stage report](prototype.md)
 - [Project proposal](proposal.md)
 - [Timeline and Gantt chart](timeline.md)
 - [Engineering journals](journals.md)
-- [Proposal LaTeX source](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/Main.tex)
-- [Proposal PDF](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/proposal_pdf.pdf)
-- [Proposal presentation](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/realtime_code_editor_presentation_v2.pptx)
-- [Main README and setup instructions](https://github.com/YuvrajJasuja/CodeRoom/blob/main/README.md)
-- [Final project report PDF](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-report-final/report.pdf)
+- [Final project report PDF](deliverables/final-report.pdf)
+- [Prototype report PDF](deliverables/prototype-report.pdf)
+- [Test cases CSV](Test_Cases.csv)
+- [Frontend test output](deliverables/test-evidence/frontend-tests.txt)
+- [Frontend production build output](deliverables/test-evidence/frontend-build.txt)
+- [TIET course template](https://tiet-ucs503.github.io/ucs503p-202627odd-template/)
 
 See the source code in [`code/frontend`](https://github.com/YuvrajJasuja/CodeRoom/tree/main/code/frontend) and [`code/backend`](https://github.com/YuvrajJasuja/CodeRoom/tree/main/code/backend).
