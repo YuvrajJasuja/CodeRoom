@@ -1,0 +1,12 @@
+CodeRoom frontend automated tests
+Date: 2026-12-01
+Command: CI=true node node_modules/react-scripts/bin/react-scripts.js test --watchAll=false --runInBand --verbose
+
+PASS src/App.test.js
+  ✓ shows the CodeRoom room-entry form
+  ✓ creates a room ID when the new-room action is selected
+  ✓ shows an error when joining without a room ID or username
+
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total

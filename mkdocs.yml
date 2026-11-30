@@ -1,19 +1,23 @@
-site_name: CodeRoom Documentation
-site_description: Real-time Collaborative Code Editor Documentation
-site_author: CodeRoom Team
+site_name: CodeRoom
+site_description: "UCS503: Software Engineering Project at TIET Patiala"
+site_author: Yuvraj Jasuja and Harwinder Singh
+site_url: https://yuvrajjasuja.github.io/CodeRoom/
+copyright: "UCS503P Software Engineering Project · Thapar Institute of Engineering & Technology, Patiala"
 
 theme:
   name: material
+  logo: assets/tiet-logo.svg
+  favicon: assets/tiet-logo.svg
   palette:
     - scheme: default
-      primary: indigo
-      accent: blue
+      primary: red
+      accent: deep orange
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: indigo
-      accent: blue
+      primary: red
+      accent: deep orange
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
@@ -21,19 +25,33 @@ theme:
     - navigation.indexes
     - navigation.tracking
     - content.code.copy
+    - content.tabs.link
 
 nav:
-  - Overview: index.md
-  - Timeline & Gantt Chart: timeline.md
-  - Architecture: architecture.md
-  - UML Diagrams: uml-diagrams.md
-  - Test Cases: testing.md
-  - Prototype Report: prototype.md
-  - Proposal: proposal.md
+  - Home: index.md
+  - Project:
+    - Overview: index.md
+    - Architecture: architecture.md
+    - UML Diagrams: uml-diagrams.md
+    - Diagram Folder Index: diagrams/README.md
+    - Archived Original Diagrams: archive/README.md
+    - Test Cases: testing.md
+    - Timeline & Gantt Chart: timeline.md
+  - Deliverables:
+    - Proposal: proposal.md
+    - Proposal LaTeX Source: deliverables/proposal.tex
+    - Prototype Report: prototype.md
+    - Final Report: deliverables/final-report.pdf
+    - Proposal PDF: deliverables/proposal.pdf
+    - Proposal LaTeX PDF: deliverables/proposal-latex.pdf
+    - Proposal Presentation: deliverables/proposal-presentation.pptx
+    - Test Case CSV: deliverables/Test_Cases.csv
+    - Gantt Chart PDF: deliverables/Gantt_Chart.pdf
   - Journals:
     - Overview: journals.md
-    - Yuvraj Jasuja: journals/yuvraj.md
-    - Harwinder Singh: journals/harwinder.md
+    - Yuvraj Jasuja (1024030069): journals/yuvraj.md
+    - Harwinder Singh (1024030075): journals/harwinder.md
+  - Source Code: https://github.com/YuvrajJasuja/CodeRoom
 
 plugins:
   - search
@@ -50,3 +68,6 @@ markdown_extensions:
 extra_javascript:
   - https://unpkg.com/mermaid@11/dist/mermaid.min.js
   - javascripts/mermaid-init.js
+
+extra_css:
+  - assets/branding.css

@@ -72,3 +72,13 @@ The team later reported the following UI and editor enhancements. The calendar d
 * The editor page brings together several workflows, so keeping room state, participant display, and editor state consistent is an ongoing integration concern.
 * The test register should be used to record actual browser/runtime results before any feature is marked passed in a submission report.
 * As a final delivery step, keep the updated frontend files synchronized with the public repository so the report, journal, and submitted source describe the same revision.
+
+## 2026-12-01: UI verification and course-site branding
+
+* Added automated checks for the room-entry screen, new-room UUID generation, and required-field validation.
+* Ran the frontend test suite: 3 tests passed, 0 failed.
+* Built the optimized React frontend successfully.
+* Reviewed the UCS503 template and brought its TIET logo and course identity into the CodeRoom MkDocs theme and home page.
+* Reorganized current design diagrams into dedicated SVG files and archived the old raster diagrams after checking their claims against source.
+* Recorded the source-revision limitation: the present checkout has a JavaScript editor and room/code events; it does not contain the later-reported language selector, run endpoint, chatbot, or AI help.
+* Added test and build logs as evidence. Two-browser, backend and runtime integration cases remain unrun.

@@ -4,9 +4,11 @@
 
 **CodeRoom — Real-Time Collaborative Code Editor** is a browser-based shared coding workspace prepared for UCS503P Software Engineering Project at Thapar Institute of Engineering and Technology.
 
+> **Revision note (1 December 2026):** The feature scope below includes later work reported by the team. The checked-out source reviewed for this delivery is an earlier baseline: JavaScript-only editor, room membership, code broadcasting, and participant presence. The language selector, run endpoint, chatbot, and AI helper are not present in that source snapshot.
+
 ## Prototype objective
 
-The prototype was built to demonstrate the main collaboration loop: a user creates or joins a room, edits code in a browser-based editor, and shares code and language changes with other participants in the same room. The prototype also presents multi-language editing, room member presence, code execution, chatbot, and AI-help workflows.
+The team-reported prototype scope was intended to demonstrate the main collaboration loop: a user creates or joins a room, edits code in a browser-based editor, and shares code and language changes with other participants in the same room. The prototype also presents multi-language editing, room member presence, code execution, chatbot, and AI-help workflows.
 
 ## Prototype scope
 
@@ -68,3 +70,6 @@ These are demonstration expectations, not a record of executed test results. Use
 - [UML and design diagrams](uml-diagrams.md)
 - [Test cases](testing.md)
 - [Timeline and Gantt chart](timeline.md)
+
+
+[Open the prototype report PDF](deliverables/prototype-report.pdf).
