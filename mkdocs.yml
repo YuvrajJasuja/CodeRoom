@@ -26,6 +26,9 @@ nav:
   - Overview: index.md
   - Timeline & Gantt Chart: timeline.md
   - Architecture: architecture.md
+  - UML Diagrams: uml-diagrams.md
+  - Test Cases: testing.md
+  - Prototype Report: prototype.md
   - Proposal: proposal.md
   - Journals: journals.md
 
@@ -35,4 +38,12 @@ plugins:
 markdown_extensions:
   - admonition
   - pymdownx.highlight
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+  - javascripts/mermaid-init.js

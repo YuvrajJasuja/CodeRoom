@@ -73,3 +73,9 @@ The repository includes supporting diagrams in `docs/`:
 - [Use case](use-case.png)
 - [Activity diagram](activity%20diagram.png)
 - [ER diagram](er%20diagram.png)
+
+The [UML diagrams page](uml-diagrams.md) adds nine readable diagrams covering use cases, classes, join/synchronization sequences, execution activity, room lifecycle, components, deployment, and the logical data model.
+
+## GitHub Pages documentation workflow
+
+The `.github/workflows/docs.yml` workflow builds the MkDocs site for pushes and pull requests targeting `main`. On a push to `main`, it uploads the generated `site/` artifact and deploys it to GitHub Pages. The workflow uses the `pages` and `id-token` permissions required by the deployment action. A successful deployment still depends on GitHub Pages being enabled for the repository with **GitHub Actions** selected as its build and deployment source.

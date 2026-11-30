@@ -177,9 +177,13 @@ MkDocs serves the site at `http://127.0.0.1:8000/`. To build it without starting
 - [System architecture](docs/architecture.md)
 - [Project proposal](docs/proposal.md)
 - [Timeline and Gantt chart](docs/timeline.md)
+- [Nine UML and design diagrams](docs/uml-diagrams.md)
+- [Manual test case register](docs/testing.md)
+- [Prototype-stage report](docs/prototype.md) ([PDF](project-report-prototype-stage/prototype_report.pdf))
 - [Engineering journals](docs/journals.md)
 - [Final report source and PDF](project-report-final/)
 - [Proposal source and PDF](project-proposal/)
+- [Proposal presentation](project-proposal/realtime_code_editor_presentation_v2.pptx)
 
 ---
 

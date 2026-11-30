@@ -1,0 +1,89 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor,hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={CodeRoom Prototype-Stage Report}}
+\setlist{nosep,leftmargin=1.5em}
+\titleformat{\section}{\large\bfseries\color{blue!60!black}}{\thesection}{0.6em}{}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\Large UCS503P -- Software Engineering Project\par}
+  \vspace{0.5cm}
+  {\large Academic Year 2026--2027\par}
+  \vspace{2cm}
+  {\Huge\bfseries CodeRoom\par}
+  \vspace{0.4cm}
+  {\LARGE Real-Time Collaborative Code Editor\par}
+  \vspace{1.2cm}
+  {\large Prototype-Stage Report\par}
+  \vfill
+  {\large\textbf{Submitted by}\par}
+  \vspace{0.3cm}
+  {Yuvraj Jasuja (1024030069)\\Harwinder Singh (1024030075)\par}
+  \vspace{0.8cm}
+  {Department of Computer Engineering\\Thapar Institute of Engineering and Technology, Patiala\par}
+  \vspace{0.7cm}
+  {2026--2027\par}
+\end{titlepage}
+
+\tableofcontents\newpage
+
+\section{Project Summary}
+CodeRoom is a browser-based shared programming workspace. Participants create or join a room, edit code in a language-aware editor, and receive room updates through real-time communication. This report records the prototype scope and intended demonstration. It describes expected behavior; it is not a signed test execution record.
+
+\section{Problem and Objective}
+When collaborators pass code files or snippets through separate tools, they can lose track of the latest version and spend time reconciling changes. The prototype demonstrates a shared room where participants can edit code and see updates with less manual exchange.
+
+\section{Prototype Features}
+\begin{itemize}
+  \item Room creation and joining using a room ID.
+  \item React interface with a CodeMirror editor and JavaScript, Python, Java, and C++ modes.
+  \item Socket.IO room communication for code and selected-language updates.
+  \item Current room state delivery to a participant joining an active session.
+  \item Collaborator presence, including a mobile layout.
+  \item Run control and output panel using the configured backend and language runtime.
+  \item Integrated chatbot and AI help with a review-and-apply suggestion workflow.
+  \item Room ID copying and code download actions.
+\end{itemize}
+
+\section{Architecture}
+The React frontend hosts room entry and editor workflows. CodeMirror provides editing and language modes. A Node.js and Express server hosts backend routes, while Socket.IO carries room membership and synchronization events. Run requests use the configured HTTP backend connection. Chatbot and AI assistance depend on the configured integration.
+
+\begin{center}
+\fbox{\parbox{0.9\linewidth}{\centering
+Browser UI and CodeMirror $\leftrightarrow$ Socket.IO $\leftrightarrow$ Node.js room server\\[3pt]
+Run panel $\rightarrow$ configured execution endpoint\\
+Chatbot / AI help $\rightarrow$ configured assistance integration}}
+\end{center}
+
+\section{Prototype Demonstration Plan}
+\begin{tabularx}{\linewidth}{p{0.31\linewidth}Y}
+\toprule
+\textbf{Demonstration} & \textbf{Expected observation} \\
+\midrule
+Create and join a room & The creator and a second client enter the same room and see collaborator presence. \\
+Edit shared code & An edit made by one participant is reflected for other participants in that room. \\
+Join an active room & The late-joining client receives the current code and language selection. \\
+Run a short program & The output panel displays the configured runtime result or a visible error. \\
+Request AI help & A code suggestion can be reviewed and explicitly applied. \\
+Use a narrow viewport & Collaborator presence remains accessible on a mobile-sized layout. \\
+\bottomrule
+\end{tabularx}
+
+Detailed cases and result fields are maintained in the repository's \href{../docs/testing.md}{Test Case Register}. Each case must be run and marked with its actual result before it is reported as passed.
+
+\section{Known Limitations}
+The prototype describes active room state managed through Socket.IO and does not claim persistent project storage. Robust concurrent-edit conflict resolution, authentication, and multi-file workspaces remain possible future extensions. Code execution and AI/chat behavior depend on service availability and deployment configuration. Untrusted source code should be run only in an appropriately isolated environment.
+
+\section{Project Deliverables}
+The repository includes the proposal and LaTeX source, proposal presentation, this prototype report, final report, source code, MkDocs documentation site, UML/design diagrams, test-case register, project timeline and Gantt chart, engineering journals, and GitHub Actions Pages workflow.
+
+\end{document}

@@ -24,9 +24,15 @@ CodeRoom is a real-time collaborative coding workspace for students and developm
 ## Documentation
 
 - [System architecture and data flow](architecture.md)
+- [UML and design diagrams (9 diagrams)](uml-diagrams.md)
+- [Test case register](testing.md)
+- [Prototype-stage report](prototype.md)
 - [Project proposal](proposal.md)
 - [Timeline and Gantt chart](timeline.md)
 - [Engineering journals](journals.md)
+- [Proposal LaTeX source](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/Main.tex)
+- [Proposal PDF](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/proposal_pdf.pdf)
+- [Proposal presentation](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-proposal/realtime_code_editor_presentation_v2.pptx)
 - [Main README and setup instructions](https://github.com/YuvrajJasuja/CodeRoom/blob/main/README.md)
 - [Final project report PDF](https://github.com/YuvrajJasuja/CodeRoom/blob/main/project-report-final/report.pdf)
 
