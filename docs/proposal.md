@@ -1,37 +1,51 @@
-# 📜 Academic Project Proposal
+# 📜 Project Proposal
 
-## Overview
+## Project
 
-**Project Title:** CodeRoom — Real-Time Collaborative Code Editor  
-**Course:** UCS503P: Software Engineering Project  
-**Institution:** Thapar Institute of Engineering and Technology (TIET), Patiala  
-**Supervisor:** Dr. Jeelani Asif  
+**CodeRoom — Real-Time Collaborative Code Editor** is a browser-based coding workspace developed for UCS503P Software Engineering Project at Thapar Institute of Engineering and Technology, Patiala.
 
----
+## Problem
 
-## Authors
+When students or developers work together remotely, they often exchange files or paste code into chat. This makes it harder to keep code versions aligned, discuss changes in context, and test a solution together.
 
-- **Yuvraj Jasuja** (Roll No: `1024030069`) — Team Lead, Full-Stack Architect & Git Coordinator
-- **Harwinder Singh** (Roll No: `1024030075`) — Frontend Developer & UI/UX Specialist
+## Goal and objectives
 
----
+CodeRoom provides a shared programming workspace in which participants can:
 
-## Problem Statement
+- Create or join coding rooms using a room ID.
+- Edit code together with real-time code and language synchronization.
+- Start a session with a shared current state for late joiners.
+- See active collaborators on desktop and mobile screens.
+- Edit JavaScript, Python, Java, and C++ with matching syntax modes and starter snippets.
+- Run code and view output in the workspace.
+- Get chatbot and AI coding assistance, review a suggestion, and apply it to the editor.
+- Copy room IDs and download code.
 
-Collaborative programming is vital in computer science education, peer reviews, and remote pair programming. Traditional methods suffer from friction, such as manual code sharing over chat platforms or manual file merges, leading to version discrepancies and lost productivity.
+## Solution approach
 
-## Solution
+The React frontend provides the welcome screen, collaborative editor, language selector, collaborator interface, run output, and AI-assistance entry points. CodeMirror handles language-aware editing. The Node.js and Express backend hosts the application endpoints and Socket.IO server. Room events synchronize editor code, language selection, and participant changes. Code execution requests use the backend connection configured for browser access.
 
-**CodeRoom** provides a zero-friction, web-based collaborative IDE where developers can:
-- Instantly create isolated coding rooms with unique Room IDs.
-- View live code updates synchronized in real time with sub-100ms latency.
-- Track active room participants with dynamic user presence avatars.
-- Sync editor states automatically for late-joining participants.
+## Technology stack
 
----
+| Area | Technology |
+| :--- | :--- |
+| Frontend | React, CodeMirror, CSS |
+| Real-time collaboration | Socket.IO client and server |
+| Backend | Node.js and Express |
+| Documentation | MkDocs Material, Markdown, LaTeX |
+| Source control and Pages deployment | GitHub and GitHub Actions |
 
-## Technology Stack
+## Evaluation criteria
 
-- **Frontend:** React.js, CodeMirror, Socket.IO Client, `react-hot-toast`, `react-avatar`, `uuid`
-- **Backend:** Node.js, Express.js, Socket.IO Server
-- **Documentation:** MkDocs, LaTeX (`project-proposal/Main.tex`), Mermaid diagrams
+- Code and selected language stay consistent across users in a room.
+- Late joiners receive the active room’s current code and language.
+- Room activity stays isolated between rooms.
+- The collaborator list works across desktop and mobile layouts.
+- The run workflow returns output or errors for JavaScript, Python, Java, and C++.
+- AI suggestions can be reviewed and applied from the editor workflow.
+
+## Scope and future work
+
+The current project includes room collaboration, language selection, code execution with an output panel, responsive collaborator presence, a chatbot, and AI suggestions. Possible next steps include authentication, persistent project storage, multi-file workspaces, stronger concurrent-edit conflict handling, and expanded deployment and security controls.
+
+See the [formal proposal source and PDF](https://github.com/YuvrajJasuja/CodeRoom/tree/main/project-proposal) and the [main README](https://github.com/YuvrajJasuja/CodeRoom/blob/main/README.md) for setup instructions.

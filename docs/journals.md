@@ -14,7 +14,7 @@ Weekly development activity and milestone logs tracked by team members throughou
 - **Week 5:** CodeMirror Integration & Real-Time Sync Engine
 - **Week 6:** Final Testing, Standardization & Documentation
 
-*Detailed Log: [Yuvraj's Engineering Journal](../journals/yuvraj.md)*
+*Detailed Log: [Yuvraj's Engineering Journal](https://github.com/YuvrajJasuja/CodeRoom/blob/main/journals/yuvraj.md)*
 
 ---
 
@@ -26,4 +26,4 @@ Weekly development activity and milestone logs tracked by team members throughou
 - **Week 5:** CodeMirror UI Integration & Avatar Rendering
 - **Week 6:** UI Polish, Responsiveness & Cross-Browser QA
 
-*Detailed Log: [Harwinder's Engineering Journal](../journals/harwinder.md)*
+*Detailed Log: [Harwinder's Engineering Journal](https://github.com/YuvrajJasuja/CodeRoom/blob/main/journals/harwinder.md)*

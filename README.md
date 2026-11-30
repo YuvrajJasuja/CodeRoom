@@ -1,75 +1,103 @@
 # 💻 CodeRoom: Real-Time Collaborative Code Editor
-### *A Web-Based Dynamic Code Synchronization & Multi-User Peer Programming Platform*
 
-[![Frontend](https://img.shields.io/badge/Frontend-React%20%2F%20CodeMirror-61DAFB?style=flat-square&logo=react&logoColor=black)](https://reactjs.org/)
+### A shared coding workspace for live collaboration, multi-language editing, and AI-assisted programming
+
+[![Frontend](https://img.shields.io/badge/Frontend-React%20%2F%20CodeMirror-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Backend](https://img.shields.io/badge/Backend-Node.js%20%2F%20Express-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://expressjs.com/)
-[![WebSockets](https://img.shields.io/badge/Real--Time-Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white)](https://socket.io/)
+[![Real-time](https://img.shields.io/badge/Collaboration-Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white)](https://socket.io/)
 [![Documentation](https://img.shields.io/badge/Docs-MkDocs%20%2F%20LaTeX-008080?style=flat-square)](https://www.mkdocs.org/)
-[![Institution](https://img.shields.io/badge/TIET-UCS503P%20Software%20Engineering-crimson?style=flat-square)](https://www.thapar.edu/)
+[![Course](https://img.shields.io/badge/TIET-UCS503P%20Software%20Engineering-crimson?style=flat-square)](https://www.thapar.edu/)
 
 ---
 
 ## Overview
 
-Collaborative programming is essential for modern software engineering education and developer pair programming. However, traditional workflows often rely on repeatedly sharing source files, pasting code fragments into messaging platforms, or dealing with tedious manual merge conflicts.
+Collaborative programming is often slowed down by sharing code manually, keeping files in sync, and switching between separate tools for discussion and execution. **CodeRoom** is a browser-based workspace where people can join a room and work on the same code together. Edits and the selected programming language are synchronized with room participants through Socket.IO, and late joiners receive the current room state.
 
-**CodeRoom** is a web-based, real-time collaborative code editor platform that eliminates friction in remote peer coding. By coupling an interactive **CodeMirror Workspace** with a low-latency **Socket.IO Event Engine**, CodeRoom allows multiple users to join a shared coding room via a unique Room ID, see live code changes as they happen, and monitor active room participants through dynamic user avatars.
+The editor supports JavaScript, Python, Java, and C++. Participants can see who is in the room, run code and view output, use the integrated chatbot, and ask the AI helper for coding suggestions that can be applied in the editor.
 
 ---
 
 ## Key Features
 
-- **Room-Based Collaboration:** Users can dynamically create a new coding session with a unique UUID or join an existing session via a Room ID.
-- **Real-Time Code Synchronization:** Code edits made by any participant are captured instantly by CodeMirror and broadcast across all connected clients via Socket.IO.
-- **Presence & Avatar Tracking:** Active room members are displayed in real-time on the sidebar using dynamic user avatars (`react-avatar`).
-- **Late-Join State Synchronization:** When a new user joins an ongoing coding session, the server syncs the latest editor state to ensure zero code discrepancy.
-- **User Experience & Feedback:** Includes one-click room ID clipboard copying, toast notification alerts (`react-hot-toast`), and clean room exit actions.
+- **Room-based collaboration:** Create a coding room or join one with its room ID.
+- **Live code and language synchronization:** Room participants receive code updates and the selected language; new participants are given the current room state.
+- **Multi-language editor:** Select JavaScript, Python, Java, or C++ with matching CodeMirror syntax modes and starter snippets.
+- **Collaborator presence:** See active room members, including on mobile layouts.
+- **Run code and view output:** Run supported-language code from the editor and inspect results in the output panel.
+- **AI coding help:** Ask for help and review suggested code, then apply a suggestion to the editor.
+- **Integrated chatbot:** Open the chatbot from the workspace for assistance while coding.
+- **Room and file actions:** Copy the room ID, download the current code, and leave the room.
+- **Connection handling:** Backend connection and CORS preflight handling support browser requests for code execution.
 
 ---
 
 ## System Architecture
 
-The project decouples frontend interaction, real-time WebSocket communication, and room management across a 3-tier system architecture:
+CodeRoom separates the browser workspace, real-time room coordination, and code execution / assistance features.
 
 ```mermaid
 flowchart TD
-    subgraph Client["Frontend Dashboard (React / CodeMirror)"]
-        UI["Room Join & Creation Interface"]
-        Editor["CodeMirror Collaborative Editor"]
-        Avatars["Live User Presence & Avatars"]
+    subgraph Client["React Frontend"]
+        Home["Welcome and Room Entry"]
+        Editor["CodeMirror Editor"]
+        Language["Language Selection"]
+        Presence["Collaborator List"]
+        Output["Run Output Panel"]
+        AI["AI Help and Chatbot"]
     end
 
-    subgraph API["Backend API & Gateway (Node.js / Express)"]
-        Router["Express HTTP Router"]
-        SocketEngine["Socket.IO Server Engine"]
-        RoomMgr["Room & Socket Registry"]
+    subgraph Server["Node.js / Express Backend"]
+        HTTP["HTTP API"]
+        Socket["Socket.IO Server"]
+        Rooms["Room and Participant State"]
+        Exec["Code Run Request Handling"]
     end
 
-    subgraph SyncEngine["Real-Time Synchronization Layer"]
-        SyncEvents["CODE_CHANGE & SYNC_CODE Events"]
-        Broadcast["Room-Isolated Broadcasting"]
-        Disconn["Disconnect & Member Handlers"]
+    subgraph Sync["Room Synchronization"]
+        CodeEvent["Code Change Events"]
+        LangEvent["Language Change Events"]
+        Snapshot["Current State for Joining Users"]
+        PresenceEvent["Join and Disconnect Events"]
     end
 
-    UI & Editor & Avatars --> Router
-    Router --> SocketEngine
-    SocketEngine --> RoomMgr
-    RoomMgr --> SyncEvents
-    SyncEvents --> Broadcast
-    Broadcast --> Disconn
-    Broadcast --> Avatars
+    subgraph Services["Execution and Assistance"]
+        Runtime["Language Runtime / Execution Service"]
+        Assistant["AI Assistance and Chatbot"]
+    end
+
+    Home --> Socket
+    Editor --> CodeEvent
+    Language --> LangEvent
+    CodeEvent --> Socket
+    LangEvent --> Socket
+    Socket --> Rooms
+    Rooms --> Snapshot
+    Rooms --> PresenceEvent
+    PresenceEvent --> Presence
+    Snapshot --> Editor
+    Snapshot --> Language
+    Editor --> Exec
+    Exec --> HTTP
+    HTTP --> Runtime
+    Runtime --> Output
+    AI --> Assistant
 ```
 
 ---
 
 ## Evaluation Metrics & Targets
 
-| Metric | Target Specification | Verification Scope |
+These are project evaluation criteria; measured values should be recorded during testing.
+
+| Metric | Target | Verification scope |
 | :--- | :--- | :--- |
-| **Synchronization Latency** | < 100 ms | Validates low-latency delivery of keystroke edits between connected clients. |
-| **Code State Consistency** | 100% | Guarantees that newly joining clients receive the full current state of the code. |
-| **Room Isolation Enforcement** | 100% | Confirms that broadcast events are strictly restricted to members of the specific Room ID. |
-| **Disconnect Broadcast Rate** | ~ 100% | Ensures immediate cleanup and active user avatar list updates upon client disconnection. |
+| Code and language synchronization | Consistent state for room participants | Compare editor contents and language across clients after edits and language changes. |
+| Late-join synchronization | Joining client receives current room state | Join an active session and compare its code and selected language. |
+| Room isolation | Room updates stay within the relevant room | Confirm edits and language changes do not appear in another room. |
+| Code execution | Output or error is shown for the selected supported language | Run JavaScript, Python, Java, and C++ examples and inspect the output panel. |
+| Responsive collaborator list | Participants remain visible and usable on mobile | Check the room workspace at mobile viewport sizes. |
+| AI suggestion workflow | Suggested code can be reviewed and applied | Request a suggestion and apply it to the editor. |
 
 ---
 
@@ -77,36 +105,25 @@ flowchart TD
 
 ```text
 CodeRoom/
-├── .github/                                # CI/CD workflows & automated build checks
-├── assets/                                 # Architecture diagrams and system flow graphs
-├── code/                                   # Full-Stack Application Codebase
-│   ├── backend/                            # Node.js + Express + Socket.IO Backend
-│   │   ├── Actions.js                      # Socket event action definitions
-│   │   ├── server.js                       # Main Express & Socket.IO server entrypoint
-│   │   └── package.json                    # Backend dependencies
-│   └── frontend/                           # React Web App with CodeMirror
-│       ├── src/                            # React components, pages & socket logic
-│       ├── public/                         # Static assets & HTML template
-│       └── package.json                    # Frontend dependencies
-├── docs/                                   # MkDocs documentation site source
-│   ├── architecture.md                     # System architecture documentation
-│   ├── index.md                            # Documentation homepage
-│   ├── journals.md                         # Log overview
-│   └── proposal.md                         # Proposal overview
-├── journals/                               # Team weekly engineering work logs
-│   ├── harwinder.md                        # Weekly progress log for Harwinder
-│   └── yuvraj.md                           # Weekly progress log for Yuvraj Jasuja
-├── project-proposal/                       # LaTeX Academic Proposal
-│   ├── Main.tex                            # Formal LaTeX Proposal Source
-│   └── proposal_pdf.pdf                    # Compiled Academic Proposal (PDF)
-├── project-report-final/                   # Final milestone report documentation
-├── project-report-prototype-stage/         # Prototype stage evaluation report
-├── .gitignore                              # Git ignore rules
-├── LICENSE                                 # Project software license (MIT)
-├── Makefile                                # Build automation & script shortcuts
-├── mkdocs.yml                              # MkDocs site configuration
-├── pyproject.toml                          # Python environment & tooling configuration
-└── README.md                               # Project master documentation
+├── .github/workflows/                        # GitHub Pages documentation workflow
+├── code/                                      # Full-stack application
+│   ├── backend/                               # Node.js, Express, and Socket.IO server
+│   │   ├── Actions.js                         # Socket event names
+│   │   ├── server.js                          # Server entry point
+│   │   └── package.json                       # Backend dependencies and scripts
+│   └── frontend/                              # React application
+│       ├── src/                               # Components, editor, pages, and socket logic
+│       ├── public/                            # Static frontend assets
+│       └── package.json                       # Frontend dependencies and scripts
+├── docs/                                      # MkDocs documentation source and diagrams
+├── journals/                                  # Team engineering journals
+├── project-proposal/                          # LaTeX proposal and presentation
+├── project-report-prototype-stage/             # Prototype-stage report materials
+├── project-report-final/                       # Final report source and PDF
+├── Makefile                                   # Development and documentation shortcuts
+├── mkdocs.yml                                 # Documentation site configuration
+├── pyproject.toml                              # MkDocs dependencies
+└── README.md                                   # Project overview and setup
 ```
 
 ---
@@ -114,57 +131,67 @@ CodeRoom/
 ## Getting Started
 
 ### 1. Prerequisites
-- **Node.js**: `v16.0.0` or higher
-- **npm**: `v8.0.0` or higher
-- **Python**: `3.9+` (optional, for serving local MkDocs documentation)
 
----
+- **Node.js** and **npm**
+- **Python 3.9+** (for the MkDocs documentation site)
 
-### 2. Running the Full-Stack Application Locally
+### 2. Run the application locally
 
-**Terminal 1: Start Backend API & Socket Server**
+Install frontend and backend dependencies from the repository root:
+
+```bash
+cd code/frontend && npm install
+cd ../backend && npm install
+```
+
+Start the backend in one terminal:
+
 ```bash
 cd code/backend
-npm install
 npm run dev
 ```
 
-**Terminal 2: Start Frontend Web Application**
+Start the frontend in another terminal:
+
 ```bash
 cd code/frontend
-npm install
 npm start
 ```
 
-Once both servers are running, the application will be accessible via your browser at `http://localhost:3000`.
+Open the local URL printed by the frontend development server. Configure the frontend’s backend endpoint for the environment where the backend is running before using room collaboration and code execution.
+
+### 3. Run the documentation site
+
+```bash
+python -m pip install .
+make docs-serve
+```
+
+MkDocs serves the site at `http://127.0.0.1:8000/`. To build it without starting the server, run `make docs-build`.
 
 ---
 
-### 3. Serving Academic Documentation (MkDocs)
+## Project Documentation
 
-```bash
-# Serve documentation locally using Makefile shortcut
-make docs
-```
-Or run directly using Python:
-```bash
-mkdocs serve
-```
-Documentation site will be accessible at `http://127.0.0.1:8000/`.
+- [Documentation home](docs/index.md)
+- [System architecture](docs/architecture.md)
+- [Project proposal](docs/proposal.md)
+- [Timeline and Gantt chart](docs/timeline.md)
+- [Engineering journals](docs/journals.md)
+- [Final report source and PDF](project-report-final/)
+- [Proposal source and PDF](project-proposal/)
 
 ---
 
-## 👥 Authors & Team Information
+## Authors & Team Information
 
-This project is developed as part of **UCS503P: Software Engineering Project** at **Thapar Institute of Engineering and Technology (TIET), Patiala** under the supervision of **Dr. Jeelani Asif**.
+Developed for **UCS503P: Software Engineering Project** at **Thapar Institute of Engineering and Technology (TIET), Patiala**, under the supervision of **Dr. Jeelani Asif**.
 
 | Name | Roll Number | Email | Department | Role |
 | :--- | :--- | :--- | :--- | :--- |
-| **Yuvraj Jasuja** | `1024030069` | [`yjasuja_be24@thapar.edu`](mailto:yjasuja_be24@thapar.edu) | Computer Engineering | Team Lead, Full-Stack Architect & Git Coordinator |
-| **Harwinder** | `1024030075` | [`harwinder_be24@thapar.edu`](mailto:harwinder_be24@thapar.edu) | Computer Engineering | Frontend Developer & UI/UX Specialist |
+| **Yuvraj Jasuja** | `1024030069` | [`yjasuja_be24@thapar.edu`](mailto:yjasuja_be24@thapar.edu) | Computer Engineering | Team Lead, Full-Stack Architect, and Git Coordinator |
+| **Harwinder Singh** | `1024030075` | [`harwinder_be24@thapar.edu`](mailto:harwinder_be24@thapar.edu) | Computer Engineering | Frontend Developer and UI/UX Specialist |
 
 ---
 
-<p align="center">
-  <b>CodeRoom</b> • Real-Time Collaborative Code Editor • Academic Year 2026-27
-</p>
+<p align="center"><b>CodeRoom</b> • Real-Time Collaborative Code Editor • Academic Year 2026–27</p>

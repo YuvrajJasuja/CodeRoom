@@ -61,7 +61,7 @@
 \setlength{\headheight}{15pt}
 
 \fancyhead[L]{\small\sffamily UCS503 -- Software Engineering Project}
-\fancyhead[R]{\small\sffamily CodeRoom Prototype Report}
+\fancyhead[R]{\small\sffamily CodeRoom Final Project Report}
 \fancyfoot[C]{\thepage}
 
 \renewcommand{\headrulewidth}{0.4pt}
@@ -82,7 +82,6 @@
 % Simple styles to avoid PGF key errors
 % =========================================================
 \tikzset{
-
     process/.style={
         rectangle,
         rounded corners=3pt,
@@ -94,7 +93,6 @@
         align=center,
         font=\sffamily\footnotesize
     },
-
     processgreen/.style={
         rectangle,
         rounded corners=3pt,
@@ -106,7 +104,6 @@
         align=center,
         font=\sffamily\footnotesize
     },
-
     processorange/.style={
         rectangle,
         rounded corners=3pt,
@@ -118,7 +115,6 @@
         align=center,
         font=\sffamily\footnotesize
     },
-
     processpurple/.style={
         rectangle,
         rounded corners=3pt,
@@ -130,7 +126,6 @@
         align=center,
         font=\sffamily\footnotesize
     },
-
     entity/.style={
         rectangle,
         draw=darkpurple,
@@ -141,7 +136,6 @@
         align=center,
         font=\sffamily\footnotesize
     },
-
     datastore/.style={
         rectangle,
         draw=darkgreen,
@@ -152,20 +146,17 @@
         align=center,
         font=\sffamily\footnotesize
     },
-
     arrow/.style={
         -{Stealth[length=2.5mm]},
         line width=0.8pt,
         draw=black!80
     },
-
     dashedarrow/.style={
         dashed,
         -{Stealth[length=2.5mm]},
         line width=0.8pt,
         draw=black!80
     },
-
     relation/.style={
         draw=black!80,
         line width=0.8pt
@@ -226,7 +217,7 @@
 
     \vfill
 
-    {\normalsize\textbf{Mid-Semester Evaluation Report}\par}
+    {\normalsize\textbf{Final Project Report}\par}
     \vspace{0.2cm}
 
     {\normalsize
@@ -289,6 +280,9 @@ The main objectives of CodeRoom are:
     \item Provide a simple and responsive frontend interface.
     \item Implement real-time communication using Socket.IO.
     \item Maintain a modular and maintainable full-stack architecture.
+    \item Support JavaScript, Python, Java, and C++ editing and code execution.
+    \item Synchronize code and selected language, including the current state for late joiners.
+    \item Provide a responsive collaborator interface, chatbot, and AI-assisted suggestions.
 \end{enumerate}
 
 \section{Project Scope}
@@ -303,9 +297,14 @@ The current prototype focuses on:
     \item Room ID sharing.
     \item Leaving active coding sessions.
     \item Basic frontend and backend integration.
+    \item Language selection and starter snippets for JavaScript, Python, Java, and C++.
+    \item Shared synchronization of code and selected language, with state for late joiners.
+    \item Code execution through a Run action and an output panel.
+    \item Integrated chatbot and AI help with suggestions that can be applied to the editor.
+    \item Responsive collaborator display, room ID copying, and code download.
 \end{itemize}
 
-Advanced features such as authentication, code execution, persistent code storage, and integrated voice communication may be considered for future development.
+Authentication, persistent code storage, and integrated voice communication may be considered for future development. The execution provider and deployment configuration should be reviewed for suitable isolation of untrusted code.
 
 % =========================================================
 % CHAPTER 2
@@ -336,7 +335,7 @@ CodeRoom follows a modular client-server architecture. The frontend provides the
 The system consists of three main layers:
 
 \begin{enumerate}
-    \item \textbf{Client Interface Layer:} React, Vite, CodeMirror, and frontend components.
+    \item \textbf{Client Interface Layer:} React, CodeMirror, and frontend components.
     \item \textbf{Application Logic Layer:} Node.js, Express.js, and Socket.IO.
     \item \textbf{Data and Session Layer:} Room state, connected users, and synchronized code data.
 \end{enumerate}
@@ -348,8 +347,8 @@ The system consists of three main layers:
 
 \node[process, minimum width=8.5cm] (client) {
     \textbf{Client Interface Layer}\\
-    React + Vite + CodeMirror\\
-    Home Page, Editor, Client List
+    React + CodeMirror\\
+    Home, Editor, Language Selector, Collaborators, Output, AI Help
 };
 
 \node[processgreen, minimum width=8.5cm,
@@ -395,11 +394,11 @@ The following technologies are used in the CodeRoom prototype:
 \textbf{Technology} & \textbf{Purpose}\\
 \midrule
 React & Frontend user interface\\
-Vite & Frontend development and build tool\\
 Node.js & Backend runtime\\
 Express.js & HTTP server and API foundation\\
 Socket.IO & Real-time communication\\
 CodeMirror & Code editor component\\
+JavaScript, Python, Java, C++ & Supported editor modes and run targets\\
 JavaScript & Application development\\
 CSS & Styling and responsive layout\\
 Git and GitHub & Version control and collaboration\\
@@ -894,7 +893,9 @@ The following interactions were tested:
     \item Socket.IO client and server communication.
     \item Room joining and connection events.
     \item Code changes between multiple clients.
+    \item Language selection and language state across room participants.
     \item Client connection and disconnection updates.
+    \item Code run requests and output display for supported languages.
 \end{itemize}
 
 \subsection{System Testing}
@@ -910,6 +911,8 @@ The following scenarios were considered:
     \item Synchronizing code with another browser client.
     \item Displaying connected collaborators.
     \item Leaving a coding session.
+    \item Viewing collaborators on mobile layouts.
+    \item Requesting and applying an AI code suggestion.
 \end{itemize}
 
 \section{Testing Results}
@@ -973,17 +976,17 @@ Responsive UI & Layout adapts to screen size & Passed\\
 
 \end{figure}
 
+\newpage
 \section{Limitations}
 
 The current prototype has the following limitations:
 
 \begin{enumerate}
     \item Code sessions are primarily managed through real-time room state.
-    \item Persistent code storage is not included in the current prototype.
     \item Authentication and role-based access are not fully implemented.
-    \item The editor currently focuses on JavaScript coding.
     \item Conflict resolution for simultaneous edits is limited.
-    \item Automated code execution is outside the current scope.
+    \item Persistent code storage is not included, so room state is session-based.
+    \item The execution runtime and deployment need appropriate isolation for untrusted code.
 \end{enumerate}
 
 % =========================================================
@@ -1175,25 +1178,23 @@ The project also included documentation, repository organization, and multi-clie
 
 \section{Future Work}
 
-The following features may be implemented in the final phase:
+The following features may extend the current project:
 
 \begin{enumerate}
     \item User authentication and authorization.
     \item Persistent storage of coding sessions.
-    \item Support for multiple programming languages.
-    \item Integrated code execution.
     \item Improved simultaneous editing conflict handling.
     \item Cursor and selection sharing.
-    \item Chat functionality inside coding rooms.
+    \item Expanded chatbot and collaboration features.
     \item Deployment on a cloud platform.
     \item Improved security and room access control.
 \end{enumerate}
 
 \section{Final Remarks}
 
-CodeRoom demonstrates the application of full-stack development and real-time communication in collaborative software engineering.
+CodeRoom demonstrates the application of full-stack development and real-time communication in collaborative software engineering. The current project includes room-based collaboration, synchronized code and language selection, four language modes, code execution with an output panel, responsive collaborator presence, an integrated chatbot, and AI-generated code suggestions that users can apply.
 
-The current prototype establishes the basic foundation for a shared coding environment. Future development can extend the system with persistent storage, authentication, advanced editing capabilities, and integrated development tools.
+Future development can extend the system with persistent storage, authentication, advanced simultaneous-edit handling, and stronger deployment controls for code execution.
 
 % =========================================================
 % REFERENCES

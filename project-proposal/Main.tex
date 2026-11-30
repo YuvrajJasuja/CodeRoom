@@ -70,7 +70,9 @@ The Real-Time Collaborative Code Editor addresses this problem by allowing multi
 \item Display active users currently connected to a coding room.
 \item Provide a clean and interactive code editing environment.
 \item Ensure that users joining an existing room can receive the current state of the code.
-\item Extend the platform in future phases to support multiple programming languages and secure code execution.
+\item Support JavaScript, Python, Java, and C++ with language-aware editing.
+\item Synchronize the selected language with shared code and provide current room state to late joiners.
+\item Add code execution with an output panel, an integrated chatbot, and AI-assisted code suggestions.
 \end{itemize}
 \section{Methodology / Solution Approach}
 \subsection{System Architecture}
@@ -83,6 +85,7 @@ The main components are:
 \item Socket.IO for real-time communication.
 \item Node.js and Express backend server.
 \item Room-based communication for separate collaborative sessions.
+\item Language selection, run output, chatbot, and AI-help interfaces.
 \end{itemize}
 
 \subsection{System Architecture Flow Diagram}
@@ -154,13 +157,13 @@ For example:
 
 Code changes generated inside Room A are only broadcast to users connected to Room A.
 
-\subsection{Future Multi-Language Execution}
-The current version focuses primarily on real-time collaborative editing. A future extension will allow users to select languages such as C++, Java, Python, JavaScript, and C.
+\subsection{Multi-Language Editing and Code Execution}
+The editor supports JavaScript, Python, Java, and C++ language modes, including language-specific starter snippets. Participants can select a language, and the selected language is synchronized with the shared room state. A Run action sends the program for execution and displays the result in an output panel. The backend connection and CORS preflight behavior support run requests from the browser.
 
-Users will be able to write code, provide input, execute the program, and view output or compilation errors. Because arbitrary code should not be executed directly on the main application server, execution will use a secure sandbox or external execution service.
+The precise execution service and its isolation guarantees depend on the deployment configuration. Production deployments should use an execution environment designed to safely run untrusted code.
 
 \begin{center}
-\textbf{Code Editor $\rightarrow$ Secure Sandbox / Execution API $\rightarrow$ Compiler / Runtime $\rightarrow$ Output}
+\textbf{Code Editor $\rightarrow$ Backend Run Request $\rightarrow$ Language Runtime $\rightarrow$ Output Panel}
 \end{center}
 
 
@@ -244,9 +247,9 @@ Room isolation ensures that a collaboration session remains separate from other 
 
 A change generated in Room A is distributed only to the users belonging to Room A. Similarly, Room B remains independent. This room-based design allows several coding sessions to operate at the same time.
 
-\subsection{Future Code Execution Flow Diagram}
+\subsection{Code Execution Flow Diagram}
 
-The collaborative editor can later be extended into a multi-language online coding platform. The planned execution path is shown below.
+The editor includes a Run workflow for supported languages. The execution path is shown below.
 
 \begin{center}
 \begin{tikzpicture}[node distance=.62cm and .65cm,scale=.9,transform shape]
@@ -265,7 +268,7 @@ The collaborative editor can later be extended into a multi-language online codi
 \end{tikzpicture}
 \end{center}
 
-This is a planned extension rather than a claim about the current implementation. The execution component will be isolated from the main application server so that arbitrary user programs are not executed directly on the collaboration server.
+This flow describes the current user-facing workflow. The exact runtime provider is deployment-specific and should be configured with appropriate isolation for untrusted programs.
 
 \subsection{Deployment Flow Diagram}
 
@@ -318,12 +321,13 @@ The architecture is based on independent real-time rooms. Potential improvements
 \section{Resources / Tooling}
 \begin{itemize}
 \item React and JavaScript for frontend development.
-\item CodeMirror for the coding interface.
+\item CodeMirror for JavaScript, Python, Java, and C++ editing.
 \item Node.js and Express for backend development.
 \item Socket.IO for real-time communication.
 \item GitHub for version control and project management.
 \item Render or another cloud platform for deployment.
-\item Secure execution API or sandbox for future code execution.
+\item Configured language runtime or execution service for code runs.
+\item AI assistance and chatbot services used by the editor workspace.
 \end{itemize}
 
 
@@ -341,17 +345,14 @@ The architecture is based on independent real-time rooms. Potential improvements
 
 \subsection{Subsequent Deliverables}
 \begin{itemize}
-\item Multiple programming language support.
-\item Language-based syntax highlighting.
-\item Run code functionality.
-\item Custom input and output terminal.
-\item Compilation and runtime error display.
-\item Execution time information.
+\item Persistent code storage and saved projects.
+\item Custom input support and richer output controls.
+\item Execution time and resource information.
 \item User authentication.
 \item Saving and loading projects.
 \item Multi-file project support.
 \item Live cursor tracking.
-\item Integrated collaborative chat.
+\item More advanced collaborative chat features.
 \end{itemize}
 
 \section{Risks and Mitigations}
@@ -360,7 +361,7 @@ The architecture is based on independent real-time rooms. Potential improvements
 \item \textbf{Network latency:} Socket.IO reconnection support can improve reliability.
 \item \textbf{User disconnection:} Disconnect events update the active-user list.
 \item \textbf{Unauthorized room access:} Future authentication and private-room controls can be added.
-\item \textbf{Code execution security:} Future execution will use an isolated sandbox or execution service.
+\item \textbf{Code execution security:} Deployments should use an isolated execution service with appropriate controls for untrusted programs.
 \end{itemize}
 
 \section{Timeline}
@@ -375,7 +376,7 @@ Weeks 3--4 & CodeMirror integration and basic code editing.\\
 Weeks 5--6 & Socket.IO integration and real-time synchronization.\\
 Weeks 7--8 & Room management, connected users, and join/disconnect handling.\\
 Weeks 9--10 & Multi-user testing, UI improvements, and deployment.\\
-Weeks 11--12 & Prototype of language selection and secure code execution integration.\\
+Weeks 11--12 & Language selection, room language synchronization, code run output, chatbot, and AI-help workflow.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -385,8 +386,8 @@ The Real-Time Collaborative Code Editor is designed to simplify collaborative pr
 
 The platform combines React and CodeMirror for the frontend coding experience with Node.js, Express, and Socket.IO for real-time communication. Users can create or join coding rooms, collaborate with other users, and see code changes as they happen.
 
-The current project focuses on real-time code synchronization. Future development will extend the platform with multi-language support, secure code execution, project storage, authentication, and additional collaborative features.
+The current project combines real-time code synchronization with multi-language editing, a code run and output workflow, collaborator presence, chatbot access, and AI-generated code suggestions that can be applied in the editor. Future development can extend the platform with authentication, persistent projects, advanced concurrent-edit handling, and stronger deployment controls for code execution.
 
-Ultimately, the project aims to evolve from a basic real-time editor into a practical collaborative coding environment for students, developers, and teams.
+The project provides a collaborative coding environment for students, developers, and teams, with room-based editing, supported-language execution, and in-editor assistance.
 
 \end{document}
