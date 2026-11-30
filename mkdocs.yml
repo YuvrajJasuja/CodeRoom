@@ -4,6 +4,8 @@ site_author: CodeRoom Team
 
 theme:
   name: material
+  logo: assets/tiet-logo.svg
+  favicon: assets/tiet-logo.svg
   palette:
     - scheme: default
       primary: indigo

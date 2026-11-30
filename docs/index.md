@@ -1,5 +1,7 @@
 # 💻 CodeRoom Documentation
 
+![TIET logo](assets/tiet-logo.svg){ width="72" }
+
 CodeRoom is a real-time collaborative coding workspace for students and development teams. Users create or join a room, edit the same program, and see code and language changes synchronized among participants.
 
 ## Project at a glance
