@@ -9,4 +9,4 @@ The project journals are available directly on this documentation site. Each ent
 | Yuvraj Jasuja | Team lead, full-stack architecture, and Git coordination | [Read Yuvraj’s detailed journal](journals/yuvraj.md) |
 | Harwinder Singh | Frontend development and UI/UX | [Read Harwinder’s detailed journal](journals/harwinder.md) |
 
-The Markdown source files are organized by student roll number under the repository root `journals/` folder. The site copies are kept in `docs/journals/`.
+The Markdown source files are also kept in the repository’s [`journals/`](https://github.com/YuvrajJasuja/CodeRoom/tree/main/journals) folder.

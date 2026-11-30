@@ -1,43 +1,220 @@
 # UML and Design Diagrams
 
-The diagrams below are standalone SVGs in [`docs/diagrams/`](diagrams/README.md). They describe the current source tree. In particular, the current backend has no database or code execution endpoint, and the editor initializes in JavaScript mode.
+These diagrams describe the current CodeRoom prototype and its main user flows. They are rendered from Mermaid source in this page. The repository also contains the original image diagrams linked from the [architecture page](architecture.md).
 
-## 1. Use case
+## 1. Use case diagram
 
-![Use case diagram](diagrams/01-use-case.svg)
+```mermaid
+flowchart LR
+    U[Student / Collaborator]
+    subgraph CodeRoom
+      UC1((Create room))
+      UC2((Join room))
+      UC3((Edit shared code))
+      UC4((Select language))
+      UC5((Run code))
+      UC6((View collaborators))
+      UC7((Ask AI for help))
+      UC8((Download code))
+    end
+    U --- UC1
+    U --- UC2
+    U --- UC3
+    U --- UC4
+    U --- UC5
+    U --- UC6
+    U --- UC7
+    U --- UC8
+```
 
-## 2. Data flow
+## 2. Class diagram
 
-![Data flow diagram](diagrams/02-data-flow.svg)
+```mermaid
+classDiagram
+    class User {
+      +String username
+      +String socketId
+      +joinRoom(roomId)
+      +leaveRoom(roomId)
+    }
+    class Room {
+      +String roomId
+      +String code
+      +String language
+      +addMember(user)
+      +removeMember(socketId)
+      +broadcastState()
+    }
+    class Editor {
+      +String sourceCode
+      +String selectedLanguage
+      +onCodeChange(code)
+      +runCode()
+      +downloadCode()
+    }
+    class SocketClient {
+      +connect()
+      +emit(event, payload)
+      +on(event, handler)
+    }
+    class RunRequest {
+      +String language
+      +String sourceCode
+      +execute()
+    }
+    User "*" --> "1" Room : participates in
+    Editor --> SocketClient : sends room events
+    SocketClient --> Room : synchronizes state
+    Editor --> RunRequest : submits source
+```
 
-## 3. Logical in-memory data model
+## 3. Join and synchronize sequence
 
-![Logical data model](diagrams/03-logical-data-model.svg)
+```mermaid
+sequenceDiagram
+    actor Participant
+    participant UI as React workspace
+    participant Socket as Socket.IO client
+    participant Server as Node/Socket.IO server
+    participant Room as Room state
+    Participant->>UI: Enter name and room ID
+    UI->>Socket: connect and emit JOIN
+    Socket->>Server: JOIN(roomId, username)
+    Server->>Room: add participant
+    Room-->>Server: current code and language
+    Server-->>Socket: JOINED(snapshot, participants)
+    Socket-->>UI: apply snapshot and presence
+    UI-->>Participant: show shared editor and collaborators
+```
 
-This is a conceptual model of live room state; the project does not persist it in a database.
+## 4. Code and language update sequence
 
-## 4. Activity: join and collaborate
+```mermaid
+sequenceDiagram
+    actor A as Collaborator A
+    participant EditorA as Editor A
+    participant Server as Socket.IO server
+    participant EditorB as Editor B
+    actor B as Collaborator B
+    A->>EditorA: edit code or select language
+    EditorA->>Server: CODE_CHANGE / LANGUAGE_CHANGE
+    Server->>Server: update room state
+    Server-->>EditorB: broadcast to room members
+    EditorB-->>B: render synchronized state
+```
 
-![Activity diagram](diagrams/04-activity.svg)
+## 5. Code execution activity diagram
 
-## 5. Class and module view
+```mermaid
+flowchart TD
+    Start([Start]) --> Choose[Choose language]
+    Choose --> Edit[Write or update source]
+    Edit --> Run[Select Run]
+    Run --> Validate{Source and language valid?}
+    Validate -- No --> Error[Show validation or request error]
+    Validate -- Yes --> Request[Send run request to backend]
+    Request --> Execute[Execute using configured language runtime]
+    Execute --> Result{Execution successful?}
+    Result -- Yes --> Output[Show program output]
+    Result -- No --> ErrorOutput[Show runtime or compiler error]
+    Output --> End([End])
+    Error --> End
+    ErrorOutput --> End
+```
 
-![Class diagram](diagrams/05-class-modules.svg)
+## 6. Room lifecycle state diagram
 
-## 6. Join and code synchronization sequence
+```mermaid
+stateDiagram-v2
+    [*] --> Home
+    Home --> Connecting: create or join room
+    Connecting --> Active: connection and JOIN succeed
+    Connecting --> Home: connection fails
+    Active --> Active: code or language changes
+    Active --> Active: participant joins or leaves
+    Active --> Reconnecting: socket disconnects
+    Reconnecting --> Active: connection restored
+    Reconnecting --> Home: user leaves or reconnect fails
+    Active --> Home: leave room
+    Home --> [*]
+```
 
-![Sequence diagram](diagrams/06-sequence.svg)
+## 7. Component diagram
 
-## 7. Room communication flow
+```mermaid
+flowchart LR
+    subgraph Browser[Browser application]
+      Home[Home and room entry]
+      Page[Editor page]
+      Editor[CodeMirror editor]
+      Presence[Collaborator list]
+      RunnerUI[Run and output panel]
+      HelpUI[Chatbot and AI help]
+      Home --> Page
+      Page --> Editor
+      Page --> Presence
+      Page --> RunnerUI
+      Page --> HelpUI
+    end
+    subgraph Backend[Backend application]
+      Express[Express HTTP API]
+      Socket[Socket.IO room events]
+      State[Room and participant state]
+      Express --> State
+      Socket --> State
+    end
+    Runtime[Configured code execution runtime]
+    Assistant[Configured AI assistance service]
+    Editor <--> Socket
+    RunnerUI --> Express
+    Express --> Runtime
+    HelpUI --> Assistant
+```
 
-![Communication diagram](diagrams/07-communication.svg)
+## 8. Deployment diagram
 
-## 8. Deployment view
+```mermaid
+flowchart TB
+    User[User browser]
+    Frontend[React static frontend]
+    Backend[Node.js and Express server]
+    Realtime[Socket.IO endpoint]
+    Runner[Execution service / language runtimes]
+    AI[AI assistance endpoint]
+    User -->|HTTPS| Frontend
+    Frontend -->|HTTP API| Backend
+    Frontend <-->|WebSocket / polling| Realtime
+    Backend --> Runner
+    Frontend -->|configured request| AI
+```
 
-![Deployment diagram](diagrams/08-deployment.svg)
+The exact hosts, runtime provider, and AI provider depend on deployment configuration; this is a logical deployment view rather than a record of a specific production host.
 
-The deployment view shows the repository’s documented deployment arrangement: a browser frontend and a Node/Express Socket.IO server. The MkDocs documentation is built and published separately through GitHub Pages Actions.
+## 9. Logical data model
 
-## 9. Application components
+```mermaid
+classDiagram
+    class User {
+      +username
+      +socketId
+    }
+    class Room {
+      +roomId
+      +currentCode
+      +selectedLanguage
+    }
+    class Participant {
+      +joinedAt
+      +connectionStatus
+    }
+    class CodeSnapshot {
+      +sourceCode
+      +language
+      +updatedAt
+    }
+    Room "1" o-- "0..*" Participant : contains
+    Participant "*" --> "1" User : identifies
+    Room "1" --> "0..1" CodeSnapshot : current state
+```
 
-![Component diagram](diagrams/09-components.svg)
+This is a logical model for documentation. The current prototype manages room and participant state through Socket.IO; it does not claim persistent database storage.
