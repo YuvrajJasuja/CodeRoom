@@ -192,7 +192,7 @@ The exact hosts, runtime provider, and AI provider depend on deployment configur
 
 ### Standalone deployment diagram
 
-![Deployment diagram](diagrams/deployment.svg)
+![Deployment diagram](diagrams/CodeRoom%20Deployment%20Architecture.png)
 
 ## 9. Logical data model
 

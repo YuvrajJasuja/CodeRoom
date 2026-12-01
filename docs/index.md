@@ -28,7 +28,7 @@ CodeRoom is a collaborative programming workspace developed for **UCS503: Softwa
 ## Documentation
 
 - [System architecture and data flow](architecture.md)
-- [Deployment diagram](diagrams/deployment.svg)
+- [Deployment diagram](diagrams/CodeRoom%20Deployment%20Architecture.png)
 - [Test case register](testing.md)
 - [Prototype-stage report](prototype.md)
 - [Project proposal](proposal.md)

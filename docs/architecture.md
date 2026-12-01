@@ -46,7 +46,7 @@ The checked-in CodeMirror component initializes the editor in JavaScript mode. T
 
 ## Diagrams
 
-The [deployment diagram](diagrams/deployment.svg) is also available as a standalone image in the dedicated `docs/diagrams/` folder. It shows the browser, Node/Express and Socket.IO server, and the separate GitHub Pages documentation workflow.
+The [deployment diagram](diagrams/CodeRoom%20Deployment%20Architecture.png) is also available as a standalone image in the dedicated `docs/diagrams/` folder. It represents the team’s intended deployment design. The checked-out source uses Create React App rather than Vite, keeps room state in memory, and has no MongoDB or REST data API integration.
 
 ## GitHub Pages documentation workflow
 
