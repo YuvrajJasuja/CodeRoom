@@ -35,6 +35,7 @@ CodeRoom is a collaborative programming workspace developed for **UCS503: Softwa
 - [Timeline and Gantt chart](timeline.md) · [Full-size Gantt image](diagrams/CodeRoom_Gantt_Through_01_Dec_2026.png)
 - [Engineering journals](journals.md)
 - [Final project report PDF](deliverables/final-report.pdf)
+- [Final project presentation](deliverables/CodeRoom_Final_Presentation.pptx)
 - [Prototype report PDF](deliverables/prototype-report.pdf)
 - [Test cases CSV](Test_Cases.csv)
 - [Frontend test output](deliverables/test-evidence/frontend-tests.txt)
