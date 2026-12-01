@@ -15,9 +15,9 @@ The original dated schedule describes the initial prototype. The updated image b
 
 ## Visual Gantt Chart
 
-[Open the full-size Gantt chart PNG](deliverables/CodeRoom_Gantt_Through_01_Dec_2026.png).
+[Open the full-size Gantt chart PNG](diagrams/CodeRoom_Gantt_Through_01_Dec_2026.png).
 
-![CodeRoom Gantt chart through December 1, 2026](deliverables/CodeRoom_Gantt_Through_01_Dec_2026.png)
+![CodeRoom Gantt chart through December 1, 2026](diagrams/CodeRoom_Gantt_Through_01_Dec_2026.png)
 
 The original phase-level Mermaid schedule follows for reference.
 
