@@ -81,6 +81,7 @@ Build the documentation with `mkdocs build --strict`.
 - [MkDocs documentation home](docs/index.md)
 - [Architecture](docs/architecture.md)
 - [Deployment diagram](docs/diagrams/CodeRoom%20Deployment%20Architecture.png) and [UML page](docs/uml-diagrams.md)
+- [Timeline](docs/timeline.md) · [Gantt chart image](docs/deliverables/CodeRoom_Gantt_Through_01_Dec_2026.png)
 - [Test register](docs/testing.md) · [CSV register](docs/Test_Cases.csv)
 - [Proposal source](project-proposal/Main.tex) · [PDF](project-proposal/proposal_pdf.pdf) · [presentation](project-proposal/realtime_code_editor_presentation_v2.pptx)
 - [Prototype-stage report](project-report-prototype-stage/prototype_report.pdf)

@@ -5,15 +5,21 @@
 - **Project Name:** CodeRoom - Real-Time Collaborative Code Editor
 - **Team Members:** Yuvraj Jasuja & Harwinder Singh
 - **Project Start Date:** August 3, 2026 (`2026-08-03`)
-- **Completion Date:** September 13, 2026 (`2026-09-13`)
-- **Schedule shown below:** Initial prototype phases (Aug 3–Sep 13, 2026)
-- **Verification status:** Follow-up test cases are documented; execution results have not yet been recorded.
+- **Initial prototype milestone:** September 13, 2026 (`2026-09-13`)
+- **Updated visual timeline:** August 3–December 1, 2026
+- **Verification status:** Frontend UI smoke tests passed 3/3 on December 1; multi-client/backend integration remains unrun.
 
-The dated Gantt chart below describes the initial prototype schedule. Later feature additions were reported by the team, but their calendar dates were not recorded in the original timeline; they are listed separately rather than assigned invented dates.
+The original dated schedule describes the initial prototype. The updated image below includes subsequent team-reported enhancements and verification/planning windows; later dates are indicative and features still require source verification, as noted on the chart.
 
 ---
 
 ## Visual Gantt Chart
+
+[Open the full-size Gantt chart PNG](deliverables/CodeRoom_Gantt_Through_01_Dec_2026.png).
+
+![CodeRoom Gantt chart through December 1, 2026](deliverables/CodeRoom_Gantt_Through_01_Dec_2026.png)
+
+The original phase-level Mermaid schedule follows for reference.
 
 ```mermaid
 gantt
